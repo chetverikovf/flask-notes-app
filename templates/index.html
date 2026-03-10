@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        
+        <!-- Заголовок и приветствие -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="display-6">Мои заметки</h2>
+            <span class="badge bg-primary rounded-pill">{{ notes|length }} шт.</span>
+        </div>
+
+        <!-- Форма добавления новой заметки -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form action="{{ url_for('add_note') }}" method="POST">
+                    <div class="input-group">
+                        <input type="text" 
+                               name="content" 
+                               class="form-control" 
+                               placeholder="Что вы хотите запомнить?" 
+                               required 
+                               autocomplete="off">
+                        <button class="btn btn-success" type="submit">
+                            <i class="bi bi-plus-lg"></i> Добавить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Список заметок -->
+        <div class="list-group shadow-sm">
+            {% for note in notes %}
+                <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                    <div class="text-wrap" style="max-width: 80%;">
+                        {{ note.content }}
+                    </div>
+                    
+                    <!-- Кнопка удаления -->
+                    <a href="{{ url_for('delete_note', note_id=note.id) }}" 
+                       class="btn btn-outline-danger btn-sm px-3"
+                       onclick="return confirm('Вы действительно хотите удалить эту заметку?')">
+                        Удалить
+                    </a>
+                </div>
+            {% endfor %}
+
+            <!-- Если заметок еще нет -->
+            {% if not notes %}
+                <div class="list-group-item text-center p-5 text-muted">
+                    <p class="mb-0">У вас пока нет ни одной заметки.</p>
+                    <small>Самое время что-нибудь записать!</small>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}
